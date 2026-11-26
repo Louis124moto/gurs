@@ -1,10 +1,10 @@
 # Gurs — Mémoire d'un lieu
 
-Parcours web historique avec une scène 3D pédagogique consacrée au camp d'internement de Gurs (Pyrénées-Atlantiques), ouvert en 1939 et dissous en 1945.
+Parcours web historique avec une scène 3D consacrée au camp d'internement de Gurs (Pyrénées-Atlantiques), ouvert en 1939 et dissous en 1945.
 
 ## Lancer le site
 
-Le site est statique : ouvrir `index.html` depuis un serveur HTTP local ou publier le dépôt avec GitHub Pages. La scène utilise Three.js 0.160.0 depuis jsDelivr ; une connexion internet est donc nécessaire pour charger la bibliothèque.
+Le site est statique : ouvrir `index.html` depuis un serveur HTTP local ou publier le dépôt avec GitHub Pages. La scène utilise Three.js 0.160.0 depuis jsDelivr ; une connexion internet est nécessaire pour charger la bibliothèque.
 
 Pour activer GitHub Pages : **Settings → Pages → Deploy from a branch → main → /(root)**.
 
@@ -14,23 +14,28 @@ Pour activer GitHub Pages : **Settings → Pages → Deploy from a branch → ma
 - **S** : reculer
 - **A / Q** : aller à gauche
 - **D** : aller à droite
-- **Glisser la souris** : regarder autour de soi
-- **Clic sur un élément** : ouvrir sa fiche
-- Sur mobile : utiliser les commandes à l'écran et faire glisser le doigt dans la scène.
+- **Maj** : accélérer
+- **Clic dans la scène** : capturer la souris
+- **Souris** : regarder autour de soi
+- **Échap** : libérer la souris
+- **Plan général** : vue aérienne
+- **Sur mobile** : boutons directionnels et glissement du doigt pour regarder.
 
-## État du projet
+## Reconstruction 3D
 
-La première version comprend :
-- une scène 3D navigable ;
-- une évocation des treize îlots ;
-- des points d'information sur l'entrée, la route centrale, les baraquements, le cimetière et le mémorial ;
-- une chronologie de 1939 à 1945 ;
-- une interface responsive.
+La scène a été reconstruite à partir du plan de 1939 reproduit par les Archives départementales de la Creuse et des descriptions documentaires publiées par l'Amicale du camp de Gurs.
+
+- Organisation des treize îlots en deux rangées de part et d'autre de la route centrale.
+- Échelle de travail en mètres.
+- Dimensions publiées des îlots standards : 162 × 89 m.
+- Dimensions publiées des baraques d'internés : 24 × 6 m, hauteur 2,50 m.
+- Modèle architectural de baraque inspiré du type Adrian.
+- Repères pour l'intendance, les hôpitaux, le poste de garde, le réservoir, le terrain de sports, l'îlot de représailles, le cimetière et le four à chaux.
 
 ## Précision historique
 
-La scène 3D est une **reconstitution schématique et pédagogique**, pas une restitution exacte du plan historique. La disposition des îlots et les bâtiments sont simplifiés pour rendre le lieu explorable. Les éléments de contenu sont séparés des affirmations qui nécessiteraient une source plus précise. Toute amélioration de la géométrie devra s'appuyer sur un plan d'archive identifié et daté.
+Le projet est une **reconstruction fondée sur des plans et des sources historiques**, mais pas encore une restitution exacte au mètre près. Les dimensions et l'ordre des îlots sont documentés ; le positionnement précis de chaque bâtiment doit encore être numérisé et vérifié sur le scan d'archive. Les limites et divergences documentaires sont décrites dans [SOURCES.md](SOURCES.md).
 
 ## Sources
 
-Voir [SOURCES.md](SOURCES.md) pour les références historiques utilisées.
+Voir [SOURCES.md](SOURCES.md) pour les liens, les mesures utilisées et les limites de précision.
