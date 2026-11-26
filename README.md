@@ -4,7 +4,7 @@ Parcours web historique avec une scène 3D consacrée au camp d'internement de G
 
 ## Lancer le site
 
-Le site est statique : ouvrir `index.html` depuis un serveur HTTP local ou publier le dépôt avec GitHub Pages. La scène utilise Three.js 0.160.0 depuis jsDelivr ; une connexion internet est nécessaire pour charger la bibliothèque.
+Le site est statique : ouvrir `index.html` depuis un serveur HTTP local ou publier le dépôt avec GitHub Pages. La scène utilise Three.js 0.160.0 depuis jsDelivr ; une connexion internet est nécessaire pour charger la bibliothèque. La visite démarre directement en vue subjective, à l'entrée du camp, sur l'état de 1939.
 
 Pour activer GitHub Pages : **Settings → Pages → Deploy from a branch → main → /(root)**.
 
@@ -18,8 +18,15 @@ Pour activer GitHub Pages : **Settings → Pages → Deploy from a branch → ma
 - **Clic dans la scène** : capturer la souris
 - **Souris** : regarder autour de soi
 - **Échap** : libérer la souris
-- **Plan général** : vue aérienne
+- **Clic sur un repère historique** : ouvrir une fiche courte ; cliquer hors d'un repère pour capturer la souris
 - **Sur mobile** : boutons directionnels et glissement du doigt pour regarder.
+
+## Interface et ambiance
+
+- Aucun panneau permanent, écran d'introduction ou sélecteur de périodes ne masque la scène.
+- Les fiches historiques s'ouvrent uniquement au clic sur un point d'intérêt.
+- Éclairage gris de ciel couvert et terrain humide avec flaques stylisées ; ces détails d'ambiance ne sont pas des relevés photographiques.
+- Aucun personnage ni contenu sonore.
 
 ## Reconstruction 3D
 
@@ -34,7 +41,7 @@ La scène a été reconstruite à partir du plan de 1939 reproduit par les Archi
 
 ## Précision historique
 
-Le projet est une **reconstruction fondée sur des plans et des sources historiques**, mais pas encore une restitution exacte au mètre près. Les dimensions et l'ordre des îlots sont documentés ; le positionnement précis de chaque bâtiment doit encore être numérisé et vérifié sur le scan d'archive. Les limites et divergences documentaires sont décrites dans [SOURCES.md](SOURCES.md).
+Le projet est une **reconstruction fondée sur des plans et des sources historiques**, avec une ambiance visuelle plus naturelle, mais pas encore un rendu photoréaliste ni une restitution exacte au mètre près. Les dimensions et l'ordre des îlots sont documentés ; le positionnement précis de chaque bâtiment doit encore être numérisé et vérifié sur le scan d'archive. Les limites et divergences documentaires sont décrites dans [SOURCES.md](SOURCES.md).
 
 ## Sources
 
