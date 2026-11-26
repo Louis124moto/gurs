@@ -79,7 +79,7 @@ const entries={
  'Mémorial':{kicker:'Mémoire',title:'Le mémorial national',body:'Inauguré en 1994, le mémorial conçu par Dani Karavan propose un parcours de réflexion sur l’internement et la déportation. Une baraque restituée et une voie ferrée symbolique font partie du parcours mémoriel.',date:'Depuis 1994'}
 };
 function showInfo(obj){const key=obj.title||'Baraquement';const data=entries[key]||{kicker:'Organisation du camp',title:key,body:obj.description||'Les baraquements formaient les treize îlots du camp. Les personnes internées y étaient hébergées dans des conditions difficiles, avec une forte promiscuité.',date:'1939–1945'};panel.classList.remove('closed');panel.innerHTML='<div class="small">'+data.kicker+'</div><h2>'+data.title+'</h2><p>'+data.body+'</p><div class="rule"></div><div class="small">Repère chronologique</div><p>'+data.date+'</p><div class="rule"></div><div class="source">Pour approfondir : consulter les références historiques indiquées dans SOURCES.md.</div>'}
-let yaw=Math.PI/2,pitch=0,drag=false,lastX=0,lastY=0;const keys={};const move={forward:false,back:false,left:false,right:false};
+let yaw=-Math.PI/2,pitch=0,drag=false,lastX=0,lastY=0;const keys={};const move={forward:false,back:false,left:false,right:false};
 function look(dx,dy){yaw-=dx*.003;pitch=Math.max(-1.05,Math.min(1.05,pitch-dy*.003));camera.rotation.set(pitch,yaw,0,'YXZ')}
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.button===0){drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)}});
 renderer.domElement.addEventListener('pointermove',e=>{if(drag){look(e.clientX-lastX,e.clientY-lastY);lastX=e.clientX;lastY=e.clientY}});
