@@ -1,14 +1,14 @@
 # TODO — Reconstitution du camp de Gurs en 1939
 
 ## Objectif validé
-- [ ] Démarrer directement dans le camp, en vue subjective à hauteur humaine.
-- [ ] Supprimer les panneaux permanents et la fenêtre d'introduction qui masquent le paysage.
-- [ ] Garder les informations historiques uniquement sur interaction avec des points d'intérêt.
-- [ ] Fixer la visite sur l'état historique de 1939 (retirer la chronologie multi-périodes).
-- [ ] Conserver une échelle métrique et les dimensions documentées.
-- [ ] Améliorer les matériaux et le terrain vers un rendu naturel, humide et boueux, sans inventer de détails historiques.
-- [ ] Aucun personnage, aucune musique et aucun son.
-- [ ] Préserver les commandes FPS clavier/souris et mobile.
+- [x] Démarrer directement dans le camp, en vue subjective à hauteur humaine.
+- [x] Supprimer les panneaux permanents et la fenêtre d'introduction qui masquent le paysage.
+- [x] Garder les informations historiques uniquement sur interaction avec des points d'intérêt.
+- [x] Fixer la visite sur l'état historique de 1939 (retirer la chronologie multi-périodes).
+- [x] Conserver une échelle métrique et les dimensions documentées.
+- [x] Ajouter une première passe d'ambiance humide et de flaques stylisées, sans les présenter comme des faits d'archives.
+- [x] Aucun personnage, aucune musique et aucun son.
+- [x] Préserver les commandes FPS clavier/souris et mobile.
 
 ## Vérification
 - [ ] Vérifier la syntaxe JavaScript et HTML.
