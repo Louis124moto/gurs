@@ -7,61 +7,88 @@
 <meta name="description" content="Exploration 3D historique du camp de Gurs, reconstruite à partir de plans et de documents d'archives.">
 <title>Gurs — Mémoire d'un lieu</title>
 <style>
-:root{color-scheme:dark;--ink:#e8e0cf;--muted:#b9b19f;--gold:#c3a777;--panel:#191b18ed;--line:#81745e}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#77796f;color:var(--ink);font-family:Georgia,serif}
-#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
-header{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:17px 22px;background:linear-gradient(#10120fe8,transparent);pointer-events:none}
-.brand,.actions{pointer-events:auto}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}h1{font-size:32px;font-weight:400;letter-spacing:.12em;margin:3px 0}.sub{font:10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted)}
-button{font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#22241fe8;border:1px solid #82765f;padding:10px 13px;cursor:pointer}button:hover,button:focus-visible{border-color:#e1c18a;outline:1px solid #e1c18a}
+:root{color-scheme:dark;--ink:#eee8dc;--muted:#d0c8b8;--gold:#c3a777;--line:#756b59}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#85877f;color:var(--ink);font-family:Georgia,serif}
+#scene{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%}
+header{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:17px 22px;background:linear-gradient(#171a17b8,transparent);pointer-events:none}
+.brand,.actions{pointer-events:auto}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:27px;font-weight:400;letter-spacing:.14em;margin:3px 0}
+.sub{font:10px Arial,sans-serif;letter-spacing:.16em;color:#ddd5c4}
+button{font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#22241fd9;border:1px solid #82765f;padding:10px 13px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#e1c18a;outline:1px solid #e1c18a}
 .actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-#timeline{position:fixed;z-index:4;top:112px;left:18px;width:245px;padding:13px;background:#191b18e8;border:1px solid #81745e}#timeline h3{font-weight:400;font-size:16px;margin:0 0 9px}.years{display:flex;gap:5px;flex-wrap:wrap}.years button{padding:7px 9px;font-size:9px}.years .active{background:#746047;border-color:#d5b77f}
-#panel{position:fixed;z-index:5;right:18px;top:105px;bottom:18px;width:min(365px,calc(100vw - 36px));padding:22px;background:var(--panel);border:1px solid #81745e;backdrop-filter:blur(13px);overflow:auto;transition:transform .25s}#panel.closed{transform:translateX(calc(100% + 25px))}
-#panel h2{font-size:26px;line-height:1.12;font-weight:400;margin:8px 0 13px}#panel p{font-size:14px;line-height:1.65;color:#d6cebd}.tag{font:10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}.rule{height:1px;background:#655d4d;margin:18px 0}.source{font:11px/1.55 Arial,sans-serif;color:var(--muted)}
-#help{position:fixed;z-index:3;bottom:18px;left:18px;padding:12px 15px;background:#191b18d9;border:1px solid #81745e;font:11px/1.6 Arial,sans-serif;color:var(--muted)}#help strong{color:var(--ink);font-weight:400}
-#hint{position:fixed;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);padding:9px 13px;background:#191b18df;border:1px solid #81745e;font:10px Arial,sans-serif;letter-spacing:.06em;white-space:nowrap}
-#mobile{display:none;position:fixed;z-index:6;left:14px;bottom:14px;gap:6px;flex-direction:column}#mobile .row{display:flex;gap:6px;justify-content:center}#mobile button{width:48px;height:46px;padding:0;font-size:17px;touch-action:none;user-select:none}
-#notice{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:22px;background:#151713f5}.notice-card{max-width:580px;padding:30px;background:#20221d;border:1px solid #81745e}.notice-card h2{font-size:30px;font-weight:400;margin:8px 0 14px}.notice-card p{font-size:14px;line-height:1.65;color:#d5cdbb}.notice-card button{margin-top:10px}
-#crosshair{position:fixed;z-index:2;left:50%;top:50%;width:5px;height:5px;border:1px solid #e8e0cf88;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-@media(max-width:720px){header{padding:11px}.brand h1{font-size:24px}.actions button{font-size:8px;padding:8px}.actions{max-width:165px}#timeline{top:auto;left:auto;right:10px;bottom:12px;width:190px;padding:9px}#timeline h3{font-size:13px}.years button{padding:6px}#panel{top:80px;right:8px;bottom:8px;width:min(330px,calc(100vw - 16px))}#help{display:none}#hint{bottom:12px;left:12px;transform:none;max-width:145px;white-space:normal;line-height:1.4}#mobile{display:flex}#crosshair{display:none}}
+#hint{position:fixed;z-index:3;bottom:18px;left:18px;padding:10px 13px;background:#191b18c9;border:1px solid #81745e;font:10px/1.5 Arial,sans-serif;letter-spacing:.04em;color:#e2dacb;pointer-events:none}
+#hotspot-card{position:fixed;z-index:7;right:18px;bottom:18px;width:min(340px,calc(100vw - 36px));padding:17px 18px;background:#191b18ed;border:1px solid #a18a65;backdrop-filter:blur(8px);display:none;box-shadow:0 8px 30px #0006}
+#hotspot-card.open{display:block}
+#hotspot-card .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#hotspot-card .tag{font:10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+#hotspot-card h2{font-size:22px;line-height:1.12;font-weight:400;margin:9px 0}
+#hotspot-card p{font-size:13px;line-height:1.6;color:#e0d8c8;margin:0}
+#hotspot-card .source{font:10px/1.5 Arial,sans-serif;color:var(--muted);margin-top:12px}
+#hotspot-card #close-hotspot{padding:5px 8px;font-size:10px}
+#crosshair{position:fixed;z-index:2;left:50%;top:50%;width:5px;height:5px;border:1px solid #f2eadb99;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#mobile{display:none;position:fixed;z-index:6;left:14px;bottom:14px;gap:6px;flex-direction:column}
+#mobile .row{display:flex;gap:6px;justify-content:center}
+#mobile button{width:48px;height:46px;padding:0;font-size:17px;touch-action:none;user-select:none}
+@media(max-width:720px){
+ header{padding:11px}
+ .brand h1{font-size:22px}
+ .actions button{font-size:8px;padding:8px}
+ #hint{bottom:12px;left:12px;max-width:165px;font-size:9px}
+ #hotspot-card{right:8px;bottom:8px;width:min(320px,calc(100vw - 16px));padding:13px}
+ #hotspot-card h2{font-size:19px}
+ #hotspot-card p{font-size:12px}
+ #mobile{display:flex}
+}
 </style>
 </head>
 <body>
 <div id="scene"></div>
-<header><div class="brand"><div class="eyebrow">Béarn · Pyrénées-Atlantiques · 1939–1945</div><h1>GURS</h1><div class="sub">MÉMOIRE D'UN LIEU</div></div><div class="actions"><button id="overview">Plan général</button><button id="reset">Revenir à l'entrée</button><button id="panelToggle">Informations</button></div></header>
-<section id="timeline"><h3>Le camp à différentes périodes</h3><div class="years"><button data-year="1939" class="active">1939</button><button data-year="1940">1940</button><button data-year="1942">1942</button><button data-year="1943">1943</button><button data-year="1945">1945</button></div></section>
-<aside id="panel"><div class="tag">Reconstitution documentaire</div><h2>Explorer le camp de Gurs</h2><p>Le camp fut construit en 42 jours au printemps 1939. Son organisation reposait sur treize îlots de baraquements disposés de part et d'autre d'une route centrale.</p><div class="rule"></div><div class="tag">Commandes</div><p>Ordinateur : ZQSD ou WASD pour marcher, Maj pour accélérer, souris pour regarder (cliquer dans la scène pour capturer la souris, Échap pour la libérer). Mobile : boutons directionnels et glisser dans la scène pour regarder.</p><div class="rule"></div><div class="tag">Méthode historique</div><p>Les dimensions des îlots et des baraques, le nombre de rangées et l'ordre des treize îlots suivent les documents cités. Les positions générales sont recalées sur le plan de 1939 ; certains détails de coordonnées restent à mesurer directement sur le scan d'archive avant de pouvoir parler d'une restitution au mètre près.</p><div class="rule"></div><div class="source">La scène représente le camp historique, pas le mémorial ni la forêt actuelle. Les détails incertains ne sont pas présentés comme des certitudes.</div></aside>
-<div id="help"><strong>DÉPLACEMENT</strong><br>WASD / ZQSD : marcher · Maj : accélérer<br>Souris : regarder · Clic : fiche d'un lieu<br>Échap : libérer la souris</div>
-<div id="hint">Clique dans le paysage pour commencer · Échap pour libérer la souris</div><div id="crosshair"></div>
+<header><div class="brand"><div class="eyebrow">Béarn · Pyrénées-Atlantiques · 1939</div><h1>GURS</h1><div class="sub">RECONSTITUTION HISTORIQUE</div></div><div class="actions"><button id="reset">Revenir à l'entrée</button></div></header>
+<div id="hint">ZQSD / WASD : marcher · Maj : accélérer<br>Souris : regarder · Échap : libérer la souris</div>
+<div id="crosshair"></div>
+<div id="hotspot-card" role="dialog" aria-live="polite">
+ <div class="card-head"><div class="tag">Repère historique · 1939</div><button id="close-hotspot" aria-label="Fermer">✕</button></div>
+ <h2 id="hotspot-title"></h2><p id="hotspot-description"></p>
+ <div class="source">Informations issues des documents historiques référencés dans SOURCES.md.</div>
+</div>
 <div id="mobile"><button data-move="forward">↑</button><div class="row"><button data-move="left">←</button><button data-move="back">↓</button><button data-move="right">→</button></div></div>
-<div id="notice"><div class="notice-card"><div class="eyebrow">Parcours historique interactif</div><h2>Le camp de Gurs, reconstitué à partir des plans</h2><p>Cette version améliore la géométrie et l'échelle de la scène. Les îlots sont organisés selon le plan de 1939 ; les baraques reprennent leurs dimensions documentées et leur architecture de type Adrian.</p><p>Cette reconstitution reste un travail historique en cours : elle distingue les mesures attestées des positions qui nécessitent encore une vérification directe sur le plan original.</p><button id="enter">Entrer dans le camp</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const mount=document.querySelector('#scene');
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9b9a8c);
-scene.fog=new THREE.FogExp2(0x9b9a8c,0.00072);
+scene.background=new THREE.Color(0x85877f);
+scene.fog=new THREE.FogExp2(0x85877f,0.00082);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,5000);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
 mount.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xdedccd,0x4d493d,1.75));
-const sun=new THREE.DirectionalLight(0xffe2b6,2.0);sun.position.set(-500,750,-350);sun.castShadow=true;
+scene.add(new THREE.HemisphereLight(0xd7d9d4,0x49483f,1.35));
+const sun=new THREE.DirectionalLight(0xd9ddd9,1.05);sun.position.set(-500,750,-350);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-1150;sun.shadow.camera.right=1150;sun.shadow.camera.top=650;sun.shadow.camera.bottom=-650;sun.shadow.bias=-.00025;scene.add(sun);
 
 const mat=(c,r=1,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const mud=mat(0x665f4d),mudDark=mat(0x4f4a3e),wood=mat(0x89775b),woodDark=mat(0x655640),tar=mat(0x34332e),wire=mat(0x55564f,.8,.25),pathMat=mat(0x918775),grass=mat(0x74745d),tin=mat(0x77786f,.75,.25);
+const mud=mat(0x625b4d),mudDark=mat(0x4b463c),wood=mat(0x82745e),woodDark=mat(0x5f513e),tar=mat(0x30312e),wire=mat(0x55564f,.8,.25),pathMat=mat(0x817967),grass=mat(0x696b58),tin=mat(0x77786f,.75,.25);
 const clickable=[],islandGroups=[],barrackMeshes=[],yearObjects=[];const fencePostData=[],fenceWireData=[];
 function box(parent,w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function groundTexture(){const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');ctx.fillStyle='#625c4d';ctx.fillRect(0,0,512,512);for(let i=0;i<21000;i++){const x=Math.random()*512,y=Math.random()*512,a=Math.random()*.16;ctx.fillStyle=Math.random()>.5?'rgba(174,157,123,'+a+')':'rgba(27,29,23,'+a+')';ctx.fillRect(x,y,1+Math.random()*4,1+Math.random()*3)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,3);t.colorSpace=THREE.SRGBColorSpace;return t}
-const field=new THREE.Mesh(new THREE.PlaneGeometry(2400,760),new THREE.MeshStandardMaterial({map:groundTexture(),roughness:1}));field.rotation.x=-Math.PI/2;field.position.y=-.2;field.receiveShadow=true;scene.add(field);
+const groundMap=groundTexture();const field=new THREE.Mesh(new THREE.PlaneGeometry(2400,760),new THREE.MeshStandardMaterial({map:groundMap,bumpMap:groundMap,bumpScale:.12,roughness:1}));field.rotation.x=-Math.PI/2;field.position.y=-.2;field.receiveShadow=true;scene.add(field);
 function road(x,z,length,width,color=0x817866){const m=new THREE.Mesh(new THREE.PlaneGeometry(length,width),mat(color,1));m.rotation.x=-Math.PI/2;m.position.set(x,.015,z);m.receiveShadow=true;scene.add(m);return m}
-road(0,0,2050,11,0x9a907c);
-road(0,0,2050,1.2,0xaaa18e);
-for(let i=0;i<55;i++){const x=-990+i*36;road(x,0,Math.random()*10+5,Math.random()*1.5+.4,0x756c59)}
+road(0,0,2050,11,0x817b6d);
+road(0,0,2050,1.2,0x918b7c);
+for(let i=0;i<55;i++){const x=-990+i*36;road(x,0,Math.random()*10+5,Math.random()*1.5+.4,0x6b6558)}
+
+// Flaques et ornières : détails d'ambiance de reconstruction, non présentés comme relevés d'archives.
+function addWetGround(){const puddleMat=new THREE.MeshStandardMaterial({color:0x343a38,roughness:.19,metalness:.04,transparent:true,opacity:.56,depthWrite:false});let seed=1939;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<115;i++){const x=(rnd()-.5)*1900,z=(rnd()-.5)*430;if(Math.abs(z)<24)continue;const rx=1.2+rnd()*5.5,rz=.45+rnd()*1.8;const p=new THREE.Mesh(new THREE.CircleGeometry(1,9),puddleMat);p.rotation.x=-Math.PI/2;p.rotation.z=rnd()*Math.PI;p.scale.set(rx,rz,1);p.position.set(x,.018,z);p.receiveShadow=true;scene.add(p)}}
+addWetGround();
+
 // L'échelle de la scène est en mètres : camp d'environ 2 km par 500 m.
 const camp={west:-1000,east:1000,north:-250,south:250};
 function fenceLine(x1,z1,x2,z2,spacing=5){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),n=Math.ceil(len/spacing),angle=Math.atan2(dz,dx);for(let i=0;i<=n;i++){const t=i/n,x=x1+dx*t,z=z1+dz*t;fencePostData.push([x,z]);if(i%2===0)fenceWireData.push([x,z,angle])}}
@@ -116,9 +143,9 @@ for(let i=0;i<260;i++){let x=(Math.random()-.5)*2600,z=(Math.random()>.5?1:-1)*(
 // Panneaux de repérage.
 sign('Entrée principale',-1015,0,'Entrée occidentale du camp, près du poste de garde.');
 sign('Route centrale',-100,0,'L’axe principal reliait les secteurs du camp sur sa longueur.');
-function info(data){const p=document.querySelector('#panel');p.classList.remove('closed');p.innerHTML='<div class="tag">Repère historique</div><h2>'+data.title+'</h2><p>'+data.description+'</p><div class="rule"></div><div class="source">Voir SOURCES.md pour les références documentaires et les limites de précision de cette reconstitution.</div>'}
+function info(data){const card=document.querySelector('#hotspot-card');document.querySelector('#hotspot-title').textContent=data.title||'Repère historique';document.querySelector('#hotspot-description').textContent=data.description||'Aucune description disponible.';card.classList.add('open')}
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let yaw=-Math.PI/2,pitch=0,locked=false,drag=false,lastX=0,lastY=0,dragDistance=0;
-camera.position.set(-1030,1.7,0);camera.rotation.order='YXZ';camera.rotation.set(0,yaw,0);
+camera.position.set(-1010,1.7,0);camera.rotation.order='YXZ';camera.rotation.set(0,yaw,0);
 function rotate(dx,dy){yaw-=dx*.0022;pitch=THREE.MathUtils.clamp(pitch-dy*.0022,-1.12,1.12);camera.rotation.set(pitch,yaw,0,'YXZ')}
 renderer.domElement.addEventListener('click',e=>{if(locked)return;if(dragDistance>8){dragDistance=0;return;}dragDistance=0;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.title)o=o.parent;if(o?.userData.title)info(o.userData)}else if(!('ontouchstart'in window)){renderer.domElement.requestPointerLock?.()}});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#hint').textContent=locked?'Souris capturée · Échap pour libérer':'Clique dans le paysage pour regarder autour de toi'});
@@ -131,17 +158,8 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup',
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();move[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>move[k]=false))});
 function setEntry(){camera.position.set(-1030,1.7,0);yaw=-Math.PI/2;pitch=0;camera.rotation.set(0,yaw,0,'YXZ')}
-document.querySelector('#enter').onclick=()=>{document.querySelector('#notice').remove();setEntry()};
-document.querySelector('#reset').onclick=setEntry;
-document.querySelector('#panelToggle').onclick=()=>document.querySelector('#panel').classList.toggle('closed');
-document.querySelector('#overview').onclick=()=>{camera.position.set(0,680,0);camera.lookAt(0,0,0);yaw=-Math.PI/2;pitch=-Math.PI/2;document.querySelector('#panel').classList.remove('closed')};
-const timelineText={
-'1939':['1939 — Construction et ouverture','Le camp est construit en 42 jours, du 15 mars au 25 avril 1939. Les premiers îlots A et B sont achevés le 4 avril. Le plan de cette période sert de base à la disposition générale de la scène.'],
-'1940':['1940 — Extension de l’internement','Après la défaite française, le camp accueille de nouvelles catégories de personnes internées. Le plan et l’occupation des îlots évoluent au fil des transferts.'],
-'1942':['1942 — Persécution et déportations','À partir de l’été 1942, des convois conduisent des personnes juives internées à Gurs vers Drancy, avant leur déportation. La chronologie rappelle ces faits sans transformer la scène en spectacle.'],
-'1943':['1943 — Un camp qui se transforme','Les effectifs et l’occupation des îlots changent. Les départs en déportation et les transferts continuent ; l’état matériel des baraques se dégrade.'],
-'1945':['1945 — Fermeture','Le camp est dissous à la fin de 1945. Les installations sont ensuite démantelées ; le paysage actuel ne correspond plus au camp historique.']};
-document.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-year]').forEach(x=>x.classList.toggle('active',x===b));const d=timelineText[b.dataset.year];info({title:d[0],description:d[1]})});
+document.querySelector('#reset').onclick=()=>{document.querySelector('#hotspot-card').classList.remove('open');setEntry()};
+document.querySelector('#close-hotspot').onclick=()=>document.querySelector('#hotspot-card').classList.remove('open');
 const clock=new THREE.Clock(),forward=new THREE.Vector3(),right=new THREE.Vector3(),velocity=new THREE.Vector3();
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);const f=keys.w||keys.z||keys.arrowup||move.forward,b=keys.s||keys.arrowdown||move.back,l=keys.a||keys.q||keys.arrowleft||move.left,r=keys.d||keys.arrowright||move.right;const fast=keys.shift;const speed=(fast?19:9)*dt;forward.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));velocity.set(0,0,0);if(f)velocity.add(forward);if(b)velocity.sub(forward);if(l)velocity.sub(right);if(r)velocity.add(right);if(velocity.lengthSq())camera.position.addScaledVector(velocity.normalize(),speed);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-1100,1100);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-360,360);camera.position.y=1.7;renderer.render(scene,camera)}
 animate();
