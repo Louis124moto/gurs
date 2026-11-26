@@ -11,10 +11,10 @@
 - [x] Préserver les commandes FPS clavier/souris et mobile.
 
 ## Vérification
-- [ ] Vérifier la syntaxe JavaScript et HTML.
-- [ ] Vérifier les éléments UI supprimés et les interactions de hotspots.
-- [ ] Vérifier les commandes, le point de départ et les limites de déplacement.
-- [ ] Vérifier les changements et les limites historiques dans README/SOURCES.
+- [x] Vérifier la syntaxe JavaScript et HTML (compilation syntaxique du module réussie).
+- [x] Vérifier la suppression des anciennes interfaces, l'absence de références DOM cassées et la présence de la fiche hotspot.
+- [x] Vérifier statiquement les commandes FPS, la capture souris et le point de départ à l'entrée.
+- [x] Mettre à jour README et conserver les limites historiques dans SOURCES.md.
 - [ ] Tester le rendu dans un navigateur si un environnement de navigateur est disponible.
 
 ## Limites connues à ne pas masquer
