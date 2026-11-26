@@ -22,6 +22,10 @@
    https://www.museedelaresistanceenligne.org/media.php?expo=&media=3299
    Référence visuelle complémentaire pour l'entrée et les clôtures.
 
+6. **Amicale du camp de Gurs — Bulletin de liaison n° 10, juillet 1983**, plan « Le camp de Gurs en 1939 ».
+   https://www.campgurs.com/media/1014/n-10-juillet-1983.pdf
+   Reproduction d'un plan du camp avec la légende, l'échelle 0–200–400 m, les îlots A à M, les quartiers, le terrain de sports, le cimetière et les installations principales.
+
 ## Règles de reconstruction
 
 - Le plan de 1939 est la référence spatiale principale pour l'ordre des îlots et la position relative des grandes zones.
