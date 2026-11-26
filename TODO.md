@@ -6,7 +6,7 @@
 - [x] Garder les informations historiques uniquement sur interaction avec des points d'intérêt.
 - [x] Fixer la visite sur l'état historique de 1939 (retirer la chronologie multi-périodes).
 - [x] Conserver une échelle métrique et les dimensions documentées.
-- [x] Ajouter une première passe d'ambiance humide et de flaques stylisées, sans les présenter comme des faits d'archives.
+- [x] Ajouter une première passe de textures procédurales pour le bois et la toiture, une lumière couverte et un terrain humide avec flaques stylisées.
 - [x] Aucun personnage, aucune musique et aucun son.
 - [x] Préserver les commandes FPS clavier/souris et mobile.
 
