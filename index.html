@@ -66,19 +66,19 @@ for(let i=0;i<55;i++){const x=-990+i*36;road(x,0,Math.random()*10+5,Math.random(
 const camp={west:-1000,east:1000,north:-250,south:250};
 function fenceLine(x1,z1,x2,z2,spacing=5){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),n=Math.ceil(len/spacing);for(let i=0;i<=n;i++){const t=i/n;const x=x1+dx*t,z=z1+dz*t;box(scene,.13,1.65,.13,wire,x,.82,z);if(i%2===0){const y=1.45;const strand=new THREE.Mesh(new THREE.BoxGeometry(spacing*.5,.035,.035),wire);strand.position.set(x,y,z);strand.rotation.y=Math.atan2(dz,dx);scene.add(strand)}}}
 fenceLine(-995,-235,995,-235,6);fenceLine(-995,235,995,235,6);fenceLine(-995,-235,-995,235,6);fenceLine(995,-235,995,235,6);
-function labelSprite(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='rgba(23,25,21,.86)';ctx.fillRect(5,5,502,118);ctx.strokeStyle='#c6a979';ctx.lineWidth=4;ctx.strokeRect(5,5,502,118);ctx.fillStyle='#eee4d1';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));s.scale.set(36,9,1);s.position.set(x,13,z);s.userData={title:text};scene.add(s);clickable.push(s);return s}
+function labelSprite(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='rgba(23,25,21,.86)';ctx.fillRect(5,5,502,118);ctx.strokeStyle='#c6a979';ctx.lineWidth=4;ctx.strokeRect(5,5,502,118);ctx.fillStyle='#eee4d1';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));s.scale.set(36,9,1);s.position.set(x,13,z);s.userData={title:text};scene.add(s);return s}
 function sign(title,x,z,description){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,.25,2.2,.25,woodDark,0,1.1,0);const plate=box(g,8,2.2,.3,wood,0,2.6,0);plate.userData={title,description};clickable.push(plate);labelSprite(title,x,z);return g}
-function makeBarrack(parent,x,z,id){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);
+function makeBarrack(parent,x,z,id){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.PI/2;parent.add(g);
  // Coupe type Adrian : largeur 6 m, longueur 24 m, hauteur 2,50 m.
  const shape=new THREE.Shape();shape.moveTo(-3,0);shape.lineTo(-3,1.25);shape.lineTo(-1.75,2.5);shape.lineTo(1.75,2.5);shape.lineTo(3,1.25);shape.lineTo(3,0);shape.closePath();
  const geo=new THREE.ExtrudeGeometry(shape,{depth:24,bevelEnabled:false,steps:1,curveSegments:1});geo.translate(0,0,-12);
  const shell=new THREE.Mesh(geo,wood);shell.castShadow=true;shell.receiveShadow=true;g.add(shell);
  // Couverture sombre en deux pans, débords discrets.
- const left=new THREE.Mesh(new THREE.BoxGeometry(24,0.09,3.7),tar);left.position.set(0,2.0,-.95);left.rotation.x=-.37;left.castShadow=true;g.add(left);
- const right=new THREE.Mesh(new THREE.BoxGeometry(24,0.09,3.7),tar);right.position.set(0,2.0,.95);right.rotation.x=.37;right.castShadow=true;g.add(right);
+ const left=new THREE.Mesh(new THREE.BoxGeometry(3.7,0.09,24),tar);left.position.set(-.95,2.0,0);left.rotation.z=.37;left.castShadow=true;g.add(left);
+ const right=new THREE.Mesh(new THREE.BoxGeometry(3.7,0.09,24),tar);right.position.set(.95,2.0,0);right.rotation.z=-.37;right.castShadow=true;g.add(right);
  // Lucarnes latérales amovibles documentées : six par côté.
- for(const side of [-1,1])for(let i=0;i<6;i++){const win=box(g,1.1,.48,.09,woodDark,-9.8+i*3.9,1.05,side*2.82);win.rotation.z=side*.12}
- const door=box(g,1.1,1.85,.12,woodDark,-11.95,.92,0);door.userData={title:'Baraque d’internement',description:'Baraque de type Adrian : 24 mètres de long, 6 mètres de large à la base et 2,50 mètres de hauteur. La structure en bois et les parois de simples voliges offraient une protection très insuffisante contre le froid et l’humidité.'};clickable.push(door);
+ for(const side of [-1,1])for(let i=0;i<6;i++){const win=box(g,1.1,.48,.09,woodDark,side*2.82,1.05,-9.8+i*3.9);win.rotation.z=side*.12}
+ const door=box(g,1.1,1.85,.12,woodDark,0,.92,-11.95);door.userData={title:'Baraque d’internement',description:'Baraque de type Adrian : 24 mètres de long, 6 mètres de large à la base et 2,50 mètres de hauteur. La structure en bois et les parois de simples voliges offraient une protection très insuffisante contre le froid et l’humidité.'};clickable.push(door);
  g.userData={kind:'barrack',id};barrackMeshes.push(g);return g}
 function islandFence(cx,cz,w=162,d=89){const x1=cx-w/2,z1=cz-d/2,x2=cx+w/2,z2=cz+d/2;fenceLine(x1,z1,x2,z1,4);fenceLine(x2,z1,x2,z2,4);fenceLine(x2,z2,x1,z2,4);fenceLine(x1,z2,x1,z1,4)}
 const north=[['B',-790],['D',-470],['F',-150],['H',170],['J',490],['L',810]];
@@ -90,7 +90,7 @@ function makeIsland(letter,cx,cz){const group=new THREE.Group();group.position.s
  const cols=5,rows=6;let placed=0;
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(short&&((c===0&&r===0)||(c===0&&r===1)||(c===0&&r===4)||(c===0&&r===5)||(c===4&&r===0)||(c===4&&r===5)))continue;
  const x=(c-2)*28,z=(r-2.5)*10.5;makeBarrack(group,x,z,letter+'-'+(++placed))}
- const plaque=labelSprite('ÎLOT '+letter,cx,cz);plaque.userData={title:'Îlot '+letter,description:'Le camp comptait treize îlots, de A à M. Les îlots standards mesuraient environ 162 × 89 mètres et regroupaient trente baraques en six rangées et cinq colonnes. Les îlots B et D, ainsi que M pendant une période, étaient plus petits (129 × 89 mètres et 24 baraques). Chaque îlot était entouré de barbelés.'};
+ const plaque=labelSprite('ÎLOT '+letter,cx,cz);plaque.userData={title:'Îlot '+letter,description:'Le camp comptait treize îlots, de A à M. Les îlots standards mesuraient environ 162 × 89 mètres et regroupaient trente baraques en six rangées et cinq colonnes. Les îlots B et D, ainsi que M pendant une période, étaient plus petits (129 × 89 mètres et 24 baraques). Chaque îlot était entouré de barbelés.'};clickable.push(plaque);
  return group}
 north.forEach(([l,x])=>makeIsland(l,x,-132));south.forEach(([l,x])=>makeIsland(l,x,132));
 // Aires et bâtiments de service reportés selon leur position relative sur le plan 1939.
@@ -117,7 +117,7 @@ function info(data){const p=document.querySelector('#panel');p.classList.remove(
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let yaw=-Math.PI/2,pitch=0,locked=false,drag=false,lastX=0,lastY=0,dragDistance=0;
 camera.position.set(-1030,1.7,0);camera.rotation.order='YXZ';camera.rotation.set(0,yaw,0);
 function rotate(dx,dy){yaw-=dx*.0022;pitch=THREE.MathUtils.clamp(pitch-dy*.0022,-1.12,1.12);camera.rotation.set(pitch,yaw,0,'YXZ')}
-renderer.domElement.addEventListener('click',e=>{if(locked)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.title)o=o.parent;if(o?.userData.title)info(o.userData)}else if(!('ontouchstart'in window)){renderer.domElement.requestPointerLock?.()}});
+renderer.domElement.addEventListener('click',e=>{if(locked)return;if(dragDistance>8){dragDistance=0;return;}dragDistance=0;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.title)o=o.parent;if(o?.userData.title)info(o.userData)}else if(!('ontouchstart'in window)){renderer.domElement.requestPointerLock?.()}});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#hint').textContent=locked?'Souris capturée · Échap pour libérer':'Clique dans le paysage pour regarder autour de toi'});
 document.addEventListener('mousemove',e=>{if(locked)rotate(e.movementX,e.movementY)});
 renderer.domElement.addEventListener('pointerdown',e=>{if(locked)return;drag=true;dragDistance=0;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
