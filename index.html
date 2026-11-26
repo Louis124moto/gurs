@@ -71,12 +71,12 @@ function labelSprite(text,x,z){const c=document.createElement('canvas');c.width=
 function sign(title,x,z,description){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,.25,2.2,.25,woodDark,0,1.1,0);const plate=box(g,8,2.2,.3,wood,0,2.6,0);plate.userData={title,description};clickable.push(plate);labelSprite(title,x,z);return g}
 function makeBarrack(parent,x,z,id){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.PI/2;parent.add(g);
  // Coupe type Adrian : largeur 6 m, longueur 24 m, hauteur 2,50 m.
- const shape=new THREE.Shape();shape.moveTo(-3,0);shape.lineTo(-3,1.25);shape.lineTo(-1.75,2.5);shape.lineTo(1.75,2.5);shape.lineTo(3,1.25);shape.lineTo(3,0);shape.closePath();
+ const shape=new THREE.Shape();shape.moveTo(-3,0);shape.lineTo(-3,1.2);shape.lineTo(0,2.5);shape.lineTo(3,1.2);shape.lineTo(3,0);shape.closePath();
  const geo=new THREE.ExtrudeGeometry(shape,{depth:24,bevelEnabled:false,steps:1,curveSegments:1});geo.translate(0,0,-12);
  const shell=new THREE.Mesh(geo,wood);shell.castShadow=true;shell.receiveShadow=true;g.add(shell);
  // Couverture sombre en deux pans, débords discrets.
- const left=new THREE.Mesh(new THREE.BoxGeometry(3.7,0.09,24),tar);left.position.set(-.95,2.0,0);left.rotation.z=.37;left.castShadow=true;g.add(left);
- const right=new THREE.Mesh(new THREE.BoxGeometry(3.7,0.09,24),tar);right.position.set(.95,2.0,0);right.rotation.z=-.37;right.castShadow=true;g.add(right);
+ const left=new THREE.Mesh(new THREE.BoxGeometry(3.27,0.09,24),tar);left.position.set(-1.5,1.85,0);left.rotation.z=.409;left.castShadow=true;g.add(left);
+ const right=new THREE.Mesh(new THREE.BoxGeometry(3.27,0.09,24),tar);right.position.set(1.5,1.85,0);right.rotation.z=-.409;right.castShadow=true;g.add(right);
  // Lucarnes latérales amovibles documentées : six par côté.
  for(const side of [-1,1])for(let i=0;i<6;i++){const win=box(g,1.1,.48,.09,woodDark,side*2.82,1.05,-9.8+i*3.9);win.rotation.z=side*.12}
  const door=box(g,1.1,1.85,.12,woodDark,0,.92,-11.95);door.userData={title:'Baraque d’internement',description:'Baraque de type Adrian : 24 mètres de long, 6 mètres de large à la base et 2,50 mètres de hauteur. La structure en bois et les parois de simples voliges offraient une protection très insuffisante contre le froid et l’humidité.'};
