@@ -30,10 +30,12 @@ Pour activer GitHub Pages : **Settings → Pages → Deploy from a branch → ma
 
 ## Reconstruction 3D
 
-La scène a été reconstruite à partir du plan de 1939 reproduit par les Archives départementales de la Creuse, du plan comparatif fourni dans cette conversation et des descriptions documentaires publiées par l'Amicale du camp de Gurs. Les centres des îlots et les principaux repères ont fait l'objet d'un premier recalage proportionnel sur la vue 1939 et son échelle graphique ; ce recalage reste une approximation cartographique, pas un relevé géodésique.
+La scène a été reconstruite à partir du plan de 1939 reproduit par les Archives départementales de la Creuse, du plan comparatif fourni dans cette conversation et des descriptions documentaires publiées par l'Amicale du camp de Gurs. Les centres des îlots et les principaux repères ont fait l'objet d'un premier recalage proportionnel sur la vue 1939 et sa barre graphique de 400 m. La lecture donne un facteur de travail d'environ 1,8 m par pixel sur la reproduction photographique ; la perspective, la résolution et les déformations du papier empêchent d'en faire un relevé géodésique.
 
 - Organisation des treize îlots en deux rangées de part et d'autre de la route centrale, avec un espacement recalé sur le plan 1939 fourni.
-- Déplacements bloqués par les volumes des baraques et par les limites de la zone jouable.
+- Déplacements bloqués par les volumes des baraques et des bâtiments de service, ainsi que par le périmètre extérieur ; l'entrée occidentale reste franchissable.
+- Fils de clôture représentés par trois rangs de fil, chemins de desserte en terre, relief discret et flaques procédurales.
+- Bâtiments de service dotés de volumes sobres et de toitures inclinées, à titre de restitution visuelle non architecturale.
 - Échelle de travail en mètres.
 - Dimensions publiées des îlots standards : 162 × 89 m.
 - Dimensions publiées des baraques d'internés : 24 × 6 m, hauteur 2,50 m.
@@ -42,7 +44,7 @@ La scène a été reconstruite à partir du plan de 1939 reproduit par les Archi
 
 ## Précision historique
 
-Le projet est une **reconstruction fondée sur des plans et des sources historiques**, avec une ambiance visuelle plus naturelle, mais pas encore un rendu photoréaliste ni une restitution exacte au mètre près. Les dimensions et l'ordre des îlots sont documentés ; les centres des îlots ont été recalés visuellement sur le plan fourni, mais le positionnement précis de chaque baraque, des clôtures et des équipements doit encore être numérisé et vérifié sur le scan haute résolution. Les limites et divergences documentaires sont décrites dans [SOURCES.md](SOURCES.md).
+Le projet est une **reconstruction fondée sur des plans et des sources historiques**, avec une ambiance visuelle plus naturelle, mais pas encore un rendu photoréaliste ni une restitution exacte au mètre près. Les dimensions et l'ordre des îlots sont documentés ; les centres et équipements ont été recalés visuellement. La répartition des baraques à l'intérieur des îlots reste régulière et les contours de clôture sont encore schématiques : une numérisation individuelle sur un scan orthorectifié reste nécessaire. Les limites et divergences documentaires sont décrites dans [SOURCES.md](SOURCES.md).
 
 ## Sources
 
