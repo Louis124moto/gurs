@@ -97,8 +97,8 @@ addWetGround();
 const camp={west:-750,east:750,north:-180,south:180};
 function fenceLine(x1,z1,x2,z2,spacing=5){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),n=Math.ceil(len/spacing),angle=Math.atan2(dz,dx);for(let i=0;i<=n;i++){const t=i/n,x=x1+dx*t,z=z1+dz*t;fencePostData.push([x,z]);if(i%2===0)fenceWireData.push([x,z,angle])}}
 function buildFences(){const dummy=new THREE.Object3D();const posts=new THREE.InstancedMesh(new THREE.BoxGeometry(.13,1.65,.13),wire,fencePostData.length);fencePostData.forEach(([x,z],i)=>{dummy.position.set(x,.82,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)});posts.castShadow=true;posts.receiveShadow=true;posts.computeBoundingSphere();scene.add(posts);const strands=new THREE.InstancedMesh(new THREE.BoxGeometry(2,.035,.035),wire,fenceWireData.length);fenceWireData.forEach(([x,z,a],i)=>{dummy.position.set(x,1.45,z);dummy.rotation.set(0,a,0);dummy.updateMatrix();strands.setMatrixAt(i,dummy.matrix)});strands.castShadow=true;strands.computeBoundingSphere();scene.add(strands)}
-fenceLine(-735,-165,735,-165,6);fenceLine(-735,165,735,165,6);fenceLine(-735,-165,-735,165,6);fenceLine(735,-165,735,165,6);
-function labelSprite(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='rgba(23,25,21,.86)';ctx.fillRect(5,5,502,118);ctx.strokeStyle='#c6a979';ctx.lineWidth=4;ctx.strokeRect(5,5,502,118);ctx.fillStyle='#eee4d1';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));s.scale.set(36,9,1);s.position.set(x,13,z);s.userData={title:text};scene.add(s);return s}
+fenceLine(-735,-165,735,-165,6);fenceLine(-735,165,735,165,6);fenceLine(-735,-165,-735,-13,6);fenceLine(-735,13,-735,165,6);fenceLine(735,-165,735,165,6);
+function labelSprite(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='rgba(23,25,21,.86)';ctx.fillRect(5,5,502,118);ctx.strokeStyle='#c6a979';ctx.lineWidth=4;ctx.strokeRect(5,5,502,118);ctx.fillStyle='#eee4d1';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:true,depthWrite:false}));s.scale.set(22,5,1);s.position.set(x,5,z);s.userData={title:text};scene.add(s);return s}
 function sign(title,x,z,description){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,.25,2.2,.25,woodDark,0,1.1,0);const plate=box(g,8,2.2,.3,wood,0,2.6,0);plate.userData={title,description};clickable.push(plate);labelSprite(title,x,z);return g}
 function makeBarrack(parent,x,z,id){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.PI/2;parent.add(g);
  // Coupe type Adrian : largeur 6 m, longueur 24 m, hauteur 2,50 m.
@@ -145,11 +145,11 @@ const treeMat=mat(0x46513d),trunkMat=mat(0x514638);
 function tree(x,z,s){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,.7*s,5*s,.7*s,trunkMat,0,2.5*s,0);const crown=new THREE.Mesh(new THREE.ConeGeometry(3.2*s,8*s,7),treeMat);crown.position.y=8*s;crown.castShadow=true;g.add(crown)}
 for(let i=0;i<190;i++){let x=(Math.random()-.5)*2100,z=(Math.random()>.5?1:-1)*(185+Math.random()*190);tree(x,z,.65+Math.random()*1.1)}
 // Panneaux de repérage.
-sign('Entrée principale',-1015,0,'Entrée occidentale du camp, près du poste de garde.');
+sign('Entrée principale',-760,0,'Entrée occidentale du camp, près du poste de garde.');
 sign('Route centrale',-100,0,'L’axe principal reliait les secteurs du camp sur sa longueur.');
 function info(data){const card=document.querySelector('#hotspot-card');document.querySelector('#hotspot-title').textContent=data.title||'Repère historique';document.querySelector('#hotspot-description').textContent=data.description||'Aucune description disponible.';card.classList.add('open')}
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let yaw=-Math.PI/2,pitch=0,locked=false,drag=false,lastX=0,lastY=0,dragDistance=0;
-camera.position.set(-735,1.7,0);camera.rotation.order='YXZ';camera.rotation.set(0,yaw,0);
+camera.position.set(-755,1.7,0);camera.rotation.order='YXZ';camera.rotation.set(0,yaw,0);
 function rotate(dx,dy){yaw-=dx*.0022;pitch=THREE.MathUtils.clamp(pitch-dy*.0022,-1.12,1.12);camera.rotation.set(pitch,yaw,0,'YXZ')}
 renderer.domElement.addEventListener('click',e=>{if(locked)return;if(dragDistance>8){dragDistance=0;return;}dragDistance=0;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.title)o=o.parent;if(o?.userData.title)info(o.userData)}else if(!('ontouchstart'in window)){renderer.domElement.requestPointerLock?.()}});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#hint').textContent=locked?'Souris capturée · Échap pour libérer':'Clique dans le paysage pour regarder autour de toi'});
@@ -161,7 +161,7 @@ const keys=Object.create(null),move={forward:false,back:false,left:false,right:f
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();move[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>move[k]=false))});
-function setEntry(){camera.position.set(-735,1.7,0);yaw=-Math.PI/2;pitch=0;camera.rotation.set(0,yaw,0,'YXZ')}
+function setEntry(){camera.position.set(-755,1.7,0);yaw=-Math.PI/2;pitch=0;camera.rotation.set(0,yaw,0,'YXZ')}
 document.querySelector('#reset').onclick=()=>{document.querySelector('#hotspot-card').classList.remove('open');setEntry()};
 document.querySelector('#close-hotspot').onclick=()=>document.querySelector('#hotspot-card').classList.remove('open');
 
