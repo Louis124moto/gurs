@@ -30,7 +30,7 @@
 
 Une reproduction photographique du plan comparatif « Plans du camp de Gurs : en 1939, entre 1940 et 1944 » a été fournie pour ce travail. Seule la vue supérieure « Le camp de Gurs en 1939 » est utilisée pour la scène actuelle. Les trois schémas inférieurs (été 1940, été 1942 et été 1944) ne sont pas utilisés pour placer des éléments dans la visite 1939.
 
-La vue 1939 permet de distinguer les deux rangées d'îlots, la route centrale, les limites en pointillés des barbelés, le terrain de sports, les quatre quartiers, l'intendance, les hôpitaux, le repère de police, l'îlot de représailles, le réservoir d'eau, le cimetière et le four à chaux. Le recalage actuel des centres d'îlots est une lecture proportionnelle de cette image et de son échelle graphique ; il ne constitue pas encore une numérisation point par point.
+La vue 1939 permet de distinguer les deux rangées d'îlots, la route centrale, les limites en pointillés des barbelés, le terrain de sports, les quatre quartiers, l'intendance, les hôpitaux, le repère de police, l'îlot de représailles, le réservoir d'eau, le cimetière et le four à chaux. Le recalage actuel est une lecture proportionnelle de cette image et de sa barre graphique 0–200–400 m. La barre de 400 m occupe environ 225 à 230 pixels sur la reproduction utilisée, soit un facteur de travail proche de 1,8 m/pixel. La photographie présente une perspective et une déformation possibles : ce facteur est indicatif, pas une calibration orthographique ou cadastrale.
 
 ## Règles de reconstruction
 
@@ -39,12 +39,13 @@ La vue 1939 permet de distinguer les deux rangées d'îlots, la route centrale, 
 - Les îlots sont placés en deux rangées de part et d'autre de la route centrale : B, D, F, H, J, L au nord ; A, C, E, G, I, K, M au sud, conformément au plan reproduit par les Archives de la Creuse.
 - Les îlots standards sont modélisés sur 162 × 89 m, avec 30 baraques ; les exceptions B, D et M sont modélisées avec 24 baraques. Le texte de l'Amicale mentionne toutefois B et D « au sud », ce qui ne concorde pas avec la disposition lisible sur le plan reproduit. Le placement suit le plan, et cette divergence reste signalée.
 - Les baraques d'internés sont modélisées à 24 × 6 × 2,50 m, avec une coupe inspirée du type Adrian.
-- Les centres des îlots ont été rapprochés pour correspondre à l'espacement visible sur le plan fourni ; les collisions de marche empêchent de traverser les volumes des baraques et les limites de la zone jouable.
+- Les centres des îlots et les grands repères ont été recalés visuellement à partir de la barre graphique (environ 1,8 m/pixel). La rangée nord est modélisée B, D, F, H, J, L ; la rangée sud A, C, E, G, I, K, M, en maintenant le total de treize îlots donné par les sources. La lettre I est peu lisible ou absente dans la reproduction fournie ; sa position reste donc une hypothèse de reconstruction.
+- Les chemins secondaires, les toitures des bâtiments de service, les variations de sol et les flaques sont des éléments d'ambiance et de lisibilité, non des relevés exacts du plan.
 - Le camp est représenté comme un site historique ouvert, avec un sol nu et boueux ; la forêt actuelle n'est pas substituée au paysage de 1939.
 
 ## Limites de précision
 
-Cette version est une reconstruction 3D fondée sur des documents, mais elle ne doit pas être qualifiée de restitution exacte au mètre près. Les dimensions et l'ordre des îlots sont documentés ; le premier recalage des centres est visuel et proportionnel. Les coordonnées de chaque baraque, des équipements et de chaque segment de clôture doivent encore être numérisées et contrôlées sur le plan original haute résolution. Les positions 3D des baraques à l'intérieur des îlots et de certains équipements restent donc des placements de reconstruction, pas des relevés cadastraux.
+Cette version est une reconstruction 3D fondée sur des documents, mais elle ne doit pas être qualifiée de restitution exacte au mètre près. Les dimensions et l'ordre des îlots sont documentés ; le recalage des centres et des installations est visuel et proportionnel, avec une incertitude liée à la reproduction photographique. Les coordonnées de chaque baraque, les ouvertures des clôtures internes et les segments du périmètre historique irrégulier doivent encore être numérisés et contrôlés sur un plan haute résolution ou orthorectifié. La répartition actuelle des baraques à l'intérieur de chaque îlot est régulière et illustrative. Les positions 3D des baraques à l'intérieur des îlots et de certains équipements restent donc des placements de reconstruction, pas des relevés cadastraux.
 
 Le nombre global de baraques peut varier selon la date et les catégories de bâtiments comptabilisées. Les sources consultées donnent des chiffres qui ne se recoupent pas exactement ; le projet évite donc d'afficher un total global calculé comme un fait certain.
 
