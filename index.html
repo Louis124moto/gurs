@@ -113,8 +113,8 @@ function makeBarrack(parent,x,z,id){const g=new THREE.Group();g.position.set(x,0
  const door=box(g,1.1,1.85,.12,woodDark,0,.92,-11.95);door.userData={title:'Baraque d’internement',description:'Baraque de type Adrian : 24 mètres de long, 6 mètres de large à la base et 2,50 mètres de hauteur. La structure en bois et les parois de simples voliges offraient une protection très insuffisante contre le froid et l’humidité.'};
  g.userData={kind:'barrack',id};barrackMeshes.push(g);return g}
 function islandFence(cx,cz,w=162,d=89){const x1=cx-w/2,z1=cz-d/2,x2=cx+w/2,z2=cz+d/2;fenceLine(x1,z1,x2,z1,4);fenceLine(x2,z1,x2,z2,4);fenceLine(x2,z2,x1,z2,4);fenceLine(x1,z2,x1,z1,4)}
-const north=[['B',-473],['D',-252],['F',-48],['H',156],['J',360],['L',552]];
-const south=[['A',-456],['C',-276],['E',-96],['G',84],['I',264],['K',444],['M',624]];
+const north=[['B',-458],['D',-229],['F',-53],['H',141],['J',352],['L',510]];
+const south=[['A',-449],['C',-229],['E',-53],['G',141],['I',280],['K',440],['M',616]];
 function makeIsland(letter,cx,cz){const group=new THREE.Group();group.position.set(cx,0,cz);scene.add(group);islandGroups.push(group);
  const reduced=letter==='B'||letter==='D'||letter==='M';const width=(letter==='B'||letter==='D')?129:162,depth=89;
  const border=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),new THREE.MeshStandardMaterial({color:0x77715d,roughness:1,transparent:true,opacity:.18,side:THREE.DoubleSide}));border.rotation.x=-Math.PI/2;border.position.y=.025;group.add(border);
@@ -137,7 +137,7 @@ for(const [letter,x] of [...north,...south]){
 for(const x of [-760,-600,-420,-220,0,220,440,650,820]) road(x,0,3,150,0x77705f);
 
 // Aires et bâtiments de service reportés selon leur position relative sur le plan 1939.
-function serviceBlock(title,x,z,w,d,description){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const b=box(g,w,3,d,woodDark,0,1.5,0);b.userData={title,description};clickable.push(b);box(g,w+1,.22,d+1,tar,0,3.05,0);labelSprite(title,x,z);return g}
+function serviceBlock(title,x,z,w,d,description){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const b=box(g,w,3,d,woodDark,0,1.5,0);b.userData={title,description};clickable.push(b);const roofShape=new THREE.Shape();roofShape.moveTo(-w/2-.6,0);roofShape.lineTo(0,1.6);roofShape.lineTo(w/2+.6,0);roofShape.closePath();const roofGeo=new THREE.ExtrudeGeometry(roofShape,{depth:d+1.2,bevelEnabled:false,steps:1});roofGeo.translate(0,0,-(d+1.2)/2);const roof=new THREE.Mesh(roofGeo,tar);roof.position.y=3;roof.castShadow=true;roof.receiveShadow=true;g.add(roof);const door=box(g,1.1,2,.12,woodDark,0,1,.5+d/2);for(const side of [-1,1]){const win=box(g,.12,.65,.08,wood,side*(w/2+.04),1.85,0);win.castShadow=false}labelSprite(title,x,z);return g}
 serviceBlock('Intendance',-715,-35,32,18,'L’intendance figure dans le secteur ouest, au sud de la route centrale, sur le plan du camp de 1939.');
 serviceBlock('Hôpitaux',-650,-35,42,22,'Les hôpitaux sont indiqués dans la partie ouest du camp, à proximité de l’intendance.');
 serviceBlock('Poste de garde',-825,0,22,14,'Le plan de 1939 place le poste de surveillance près de l’entrée occidentale.');
@@ -167,7 +167,7 @@ renderer.domElement.addEventListener('click',e=>{if(locked)return;if(dragDistanc
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#hint').textContent=locked?'Souris capturée · Échap pour libérer':'Clique dans le paysage pour regarder autour de toi'});
 document.addEventListener('mousemove',e=>{if(locked)rotate(e.movementX,e.movementY)});
 renderer.domElement.addEventListener('pointerdown',e=>{if(locked)return;drag=true;dragDistance=0;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(drag&&!locked){const dx=e.clientX-lastX,dy=e.clientY-lastY;dragDistance+=Math.abs(dx)+Math.abs(dy);rotate(dx,dy);lastX=e.clientX;lastY=e.clientY}});
+renderer.domElement.addEventListener('pointermove',e=>{if(drag&&!locked){const dx=e.clientX-lastX,dy=e.clientY-lastY;dragDistance+=Math.abs(dx)+Math.abs(dy);rotate(dx,dy);lastX=e.clientX;lastY=e.clientY}});\nrenderer.domElement.addEventListener('pointermove',e=>{if(drag||locked)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);renderer.domElement.style.cursor=raycaster.intersectObjects(clickable,true).length?'pointer':'grab'});
 renderer.domElement.addEventListener('pointerup',()=>{drag=false});
 const keys=Object.create(null),move={forward:false,back:false,left:false,right:false};
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault()});
