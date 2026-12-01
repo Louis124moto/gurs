@@ -181,7 +181,7 @@ for(const [letter,x] of [...north.map(v=>[v[0],v[1]]),...south.map(v=>[v[0],v[1]
  }
 }
 function blockedAt(x,z){
- if(x< -730||x>730||z< -160||z>160)return true;
+ if(x< -760||x>760||z< -160||z>160)return true;
  const radius=1.05;
  for(const b of solidRects){
   const qx=THREE.MathUtils.clamp(x,b.x-b.hx,b.x+b.hx);
