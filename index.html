@@ -82,8 +82,8 @@ const mud=mat(0x625b4d),mudDark=mat(0x4b463c),wood=mat(0x82745e),woodDark=mat(0x
 wood.map=woodTexture;wood.bumpMap=woodTexture;wood.bumpScale=.045;wood.roughness=.94;tar.map=roofTexture;tar.bumpMap=roofTexture;tar.bumpScale=.025;tar.roughness=.88;
 const clickable=[],islandGroups=[],barrackMeshes=[],yearObjects=[];const fencePostData=[],fenceWireData=[];
 function box(parent,w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function groundTexture(){const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');ctx.fillStyle='#625c4d';ctx.fillRect(0,0,512,512);for(let i=0;i<21000;i++){const x=Math.random()*512,y=Math.random()*512,a=Math.random()*.16;ctx.fillStyle=Math.random()>.5?'rgba(174,157,123,'+a+')':'rgba(27,29,23,'+a+')';ctx.fillRect(x,y,1+Math.random()*4,1+Math.random()*3)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,3);t.colorSpace=THREE.SRGBColorSpace;return t}
-const groundMap=groundTexture();const field=new THREE.Mesh(new THREE.PlaneGeometry(2200,1050),new THREE.MeshStandardMaterial({map:groundMap,bumpMap:groundMap,bumpScale:.12,roughness:1}));field.rotation.x=-Math.PI/2;field.position.y=-.2;field.receiveShadow=true;scene.add(field);
+function groundTexture(){const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');ctx.fillStyle='#625c4d';ctx.fillRect(0,0,512,512);let seed=1939;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<21000;i++){const x=rnd()*512,y=rnd()*512,a=rnd()*.16;ctx.fillStyle=rnd()>.5?'rgba(174,157,123,'+a+')':'rgba(27,29,23,'+a+')';ctx.fillRect(x,y,1+rnd()*4,1+rnd()*3)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,3);t.colorSpace=THREE.SRGBColorSpace;return t}
+const groundMap=groundTexture();const groundGeo=new THREE.PlaneGeometry(2200,1050,100,48);const groundPos=groundGeo.attributes.position;for(let i=0;i<groundPos.count;i++){const x=groundPos.getX(i),z=groundPos.getY(i);const h=Math.sin(x*.018)*Math.cos(z*.025)*.055+Math.sin(x*.047+z*.031)*.022;groundPos.setZ(i,h)}groundPos.needsUpdate=true;groundGeo.computeVertexNormals();const field=new THREE.Mesh(groundGeo,new THREE.MeshStandardMaterial({map:groundMap,bumpMap:groundMap,bumpScale:.12,roughness:1}));field.rotation.x=-Math.PI/2;field.position.y=-.2;field.receiveShadow=true;scene.add(field);
 function road(x,z,length,width,color=0x817866){const m=new THREE.Mesh(new THREE.PlaneGeometry(length,width),mat(color,1));m.rotation.x=-Math.PI/2;m.position.set(x,.015,z);m.receiveShadow=true;scene.add(m);return m}
 road(0,0,1720,12,0x817b6d);
 road(0,0,1720,1.2,0x918b7c);
@@ -155,7 +155,7 @@ serviceBlock('Four à chaux',575,-345,25,16,'Le four à chaux est un repère ext
 // Paysage extérieur : le camp historique était ouvert et boueux, les arbres restent surtout au loin.
 const treeMat=mat(0x46513d),trunkMat=mat(0x514638);
 function tree(x,z,s){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,.7*s,5*s,.7*s,trunkMat,0,2.5*s,0);const crown=new THREE.Mesh(new THREE.ConeGeometry(3.2*s,8*s,7),treeMat);crown.position.y=8*s;crown.castShadow=true;g.add(crown)}
-for(let i=0;i<150;i++){let x=(Math.random()-.5)*2350,z=(Math.random()>.5?1:-1)*(300+Math.random()*210);tree(x,z,.65+Math.random()*1.1)}
+let treeSeed=1939;const treeRandom=()=>{treeSeed=(treeSeed*1664525+1013904223)>>>0;return treeSeed/4294967296};for(let i=0;i<150;i++){let x=(treeRandom()-.5)*2350,z=(treeRandom()>.5?1:-1)*(300+treeRandom()*210);tree(x,z,.65+treeRandom()*1.1)}
 // Panneaux de repérage.
 sign('Entrée principale',-880,0,'Entrée occidentale du camp, près du poste de garde.');
 sign('Route centrale',-100,0,'L’axe principal reliait les secteurs du camp sur sa longueur.');
