@@ -83,21 +83,21 @@ wood.map=woodTexture;wood.bumpMap=woodTexture;wood.bumpScale=.045;wood.roughness
 const clickable=[],islandGroups=[],barrackMeshes=[],yearObjects=[];const fencePostData=[],fenceWireData=[];
 function box(parent,w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function groundTexture(){const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');ctx.fillStyle='#625c4d';ctx.fillRect(0,0,512,512);for(let i=0;i<21000;i++){const x=Math.random()*512,y=Math.random()*512,a=Math.random()*.16;ctx.fillStyle=Math.random()>.5?'rgba(174,157,123,'+a+')':'rgba(27,29,23,'+a+')';ctx.fillRect(x,y,1+Math.random()*4,1+Math.random()*3)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,3);t.colorSpace=THREE.SRGBColorSpace;return t}
-const groundMap=groundTexture();const field=new THREE.Mesh(new THREE.PlaneGeometry(2400,760),new THREE.MeshStandardMaterial({map:groundMap,bumpMap:groundMap,bumpScale:.12,roughness:1}));field.rotation.x=-Math.PI/2;field.position.y=-.2;field.receiveShadow=true;scene.add(field);
+const groundMap=groundTexture();const field=new THREE.Mesh(new THREE.PlaneGeometry(2200,1050),new THREE.MeshStandardMaterial({map:groundMap,bumpMap:groundMap,bumpScale:.12,roughness:1}));field.rotation.x=-Math.PI/2;field.position.y=-.2;field.receiveShadow=true;scene.add(field);
 function road(x,z,length,width,color=0x817866){const m=new THREE.Mesh(new THREE.PlaneGeometry(length,width),mat(color,1));m.rotation.x=-Math.PI/2;m.position.set(x,.015,z);m.receiveShadow=true;scene.add(m);return m}
-road(0,0,1500,11,0x817b6d);
-road(0,0,1500,1.2,0x918b7c);
-for(let i=0;i<42;i++){const x=-735+i*36;road(x,0,Math.random()*10+5,Math.random()*1.5+.4,0x6b6558)}
+road(0,0,1720,12,0x817b6d);
+road(0,0,1720,1.2,0x918b7c);
+for(let i=0;i<48;i++){const x=-850+i*36;road(x,0,Math.random()*10+5,Math.random()*1.5+.4,0x6b6558)}
 
 // Flaques et ornières : détails d'ambiance de reconstruction, non présentés comme relevés d'archives.
-function addWetGround(){const puddleMat=new THREE.MeshStandardMaterial({color:0x343a38,roughness:.19,metalness:.04,transparent:true,opacity:.56,depthWrite:false});let seed=1939;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<115;i++){const x=(rnd()-.5)*1900,z=(rnd()>.5?1:-1)*(30+rnd()*55);const rx=1.2+rnd()*5.5,rz=.45+rnd()*1.8;const p=new THREE.Mesh(new THREE.CircleGeometry(1,9),puddleMat);p.rotation.x=-Math.PI/2;p.rotation.z=rnd()*Math.PI;p.scale.set(rx,rz,1);p.position.set(x,.018,z);p.receiveShadow=true;scene.add(p)}}
+function addWetGround(){const puddleMat=new THREE.MeshStandardMaterial({color:0x343a38,roughness:.19,metalness:.04,transparent:true,opacity:.56,depthWrite:false});let seed=1939;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<115;i++){const x=(rnd()-.5)*1680,z=(rnd()>.5?1:-1)*(12+rnd()*95);const rx=1.2+rnd()*5.5,rz=.45+rnd()*1.8;const p=new THREE.Mesh(new THREE.CircleGeometry(1,9),puddleMat);p.rotation.x=-Math.PI/2;p.rotation.z=rnd()*Math.PI;p.scale.set(rx,rz,1);p.position.set(x,.018,z);p.receiveShadow=true;scene.add(p)}}
 addWetGround();
 
 // Coordonnées de travail en mètres ; emprise jouable recalée approximativement sur le plan 1939 fourni.
-const camp={west:-750,east:750,north:-180,south:180};
+const camp={west:-860,east:860,north:-285,south:185};
 function fenceLine(x1,z1,x2,z2,spacing=5){const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz),n=Math.ceil(len/spacing),angle=Math.atan2(dz,dx);for(let i=0;i<=n;i++){const t=i/n,x=x1+dx*t,z=z1+dz*t;fencePostData.push([x,z]);if(i%2===0)fenceWireData.push([x,z,angle])}}
-function buildFences(){const dummy=new THREE.Object3D();const posts=new THREE.InstancedMesh(new THREE.BoxGeometry(.13,1.65,.13),wire,fencePostData.length);fencePostData.forEach(([x,z],i)=>{dummy.position.set(x,.82,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)});posts.castShadow=true;posts.receiveShadow=true;posts.computeBoundingSphere();scene.add(posts);const strands=new THREE.InstancedMesh(new THREE.BoxGeometry(2,.035,.035),wire,fenceWireData.length);fenceWireData.forEach(([x,z,a],i)=>{dummy.position.set(x,1.45,z);dummy.rotation.set(0,a,0);dummy.updateMatrix();strands.setMatrixAt(i,dummy.matrix)});strands.castShadow=true;strands.computeBoundingSphere();scene.add(strands)}
-fenceLine(-735,-165,735,-165,6);fenceLine(-735,165,735,165,6);fenceLine(-735,-165,-735,-13,6);fenceLine(-735,13,-735,165,6);fenceLine(735,-165,735,165,6);
+function buildFences(){const dummy=new THREE.Object3D();const posts=new THREE.InstancedMesh(new THREE.BoxGeometry(.13,1.65,.13),wire,fencePostData.length);fencePostData.forEach(([x,z],i)=>{dummy.position.set(x,.82,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix)});posts.castShadow=true;posts.receiveShadow=true;posts.computeBoundingSphere();scene.add(posts);const strands=new THREE.InstancedMesh(new THREE.BoxGeometry(10,.035,.035),wire,fenceWireData.length*3);fenceWireData.forEach(([x,z,a],i)=>{for(let row=0;row<3;row++){dummy.position.set(x,.45+row*.5,z);dummy.rotation.set(0,a,0);dummy.updateMatrix();strands.setMatrixAt(i*3+row,dummy.matrix)}});strands.castShadow=true;strands.computeBoundingSphere();scene.add(strands)}
+fenceLine(-860,-285,860,-285,6);fenceLine(-860,185,860,185,6);fenceLine(-860,-285,-860,-12,6);fenceLine(-860,12,-860,185,6);fenceLine(860,-285,860,185,6);
 function labelSprite(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='rgba(23,25,21,.86)';ctx.fillRect(5,5,502,118);ctx.strokeStyle='#c6a979';ctx.lineWidth=4;ctx.strokeRect(5,5,502,118);ctx.fillStyle='#eee4d1';ctx.font='bold 48px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:true,depthWrite:false}));s.scale.set(22,5,1);s.position.set(x,5,z);s.userData={title:text};scene.add(s);return s}
 function sign(title,x,z,description){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,.25,2.2,.25,woodDark,0,1.1,0);const plate=box(g,8,2.2,.3,wood,0,2.6,0);plate.userData={title,description};clickable.push(plate);labelSprite(title,x,z);return g}
 function makeBarrack(parent,x,z,id){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.PI/2;parent.add(g);
@@ -113,8 +113,8 @@ function makeBarrack(parent,x,z,id){const g=new THREE.Group();g.position.set(x,0
  const door=box(g,1.1,1.85,.12,woodDark,0,.92,-11.95);door.userData={title:'Baraque d’internement',description:'Baraque de type Adrian : 24 mètres de long, 6 mètres de large à la base et 2,50 mètres de hauteur. La structure en bois et les parois de simples voliges offraient une protection très insuffisante contre le froid et l’humidité.'};
  g.userData={kind:'barrack',id};barrackMeshes.push(g);return g}
 function islandFence(cx,cz,w=162,d=89){const x1=cx-w/2,z1=cz-d/2,x2=cx+w/2,z2=cz+d/2;fenceLine(x1,z1,x2,z1,4);fenceLine(x2,z1,x2,z2,4);fenceLine(x2,z2,x1,z2,4);fenceLine(x1,z2,x1,z1,4)}
-const north=[['B',-500],['D',-300],['F',-100],['H',100],['J',300],['L',500]];
-const south=[['A',-570],['C',-380],['E',-190],['G',0],['I',190],['K',380],['M',570]];
+const north=[['B',-473],['D',-252],['F',-48],['H',156],['J',360],['L',552]];
+const south=[['A',-456],['C',-276],['E',-96],['G',84],['I',264],['K',444],['M',624]];
 function makeIsland(letter,cx,cz){const group=new THREE.Group();group.position.set(cx,0,cz);scene.add(group);islandGroups.push(group);
  const reduced=letter==='B'||letter==='D'||letter==='M';const width=(letter==='B'||letter==='D')?129:162,depth=89;
  const border=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),new THREE.MeshStandardMaterial({color:0x77715d,roughness:1,transparent:true,opacity:.18,side:THREE.DoubleSide}));border.rotation.x=-Math.PI/2;border.position.y=.025;group.add(border);
@@ -124,32 +124,32 @@ function makeIsland(letter,cx,cz){const group=new THREE.Group();group.position.s
  const x=(c-2)*28,z=(r-2.5)*10.5;makeBarrack(group,x,z,letter+'-'+(++placed))}
  const plaque=labelSprite('ÎLOT '+letter,cx,cz);plaque.userData={title:'Îlot '+letter,description:'Le camp comptait treize îlots, de A à M. Les îlots standards mesuraient environ 162 × 89 mètres et regroupaient trente baraques en six rangées et cinq colonnes. Les îlots B et D étaient plus petits (129 × 89 mètres) ; B, D et M pouvaient compter 24 baraques selon la période. Chaque îlot était entouré de barbelés.'};clickable.push(plaque);
  return group}
-north.forEach(([l,x])=>makeIsland(l,x,-58));south.forEach(([l,x])=>makeIsland(l,x,58));
+north.forEach(([l,x])=>makeIsland(l,x,-90));south.forEach(([l,x])=>makeIsland(l,x,90));
 function buildBarracks(){scene.updateMatrixWorld(true);const proto=barrackMeshes[0].children;const keep=new Set(proto.map(o=>o.geometry));for(let part=0;part<proto.length;part++){const inst=new THREE.InstancedMesh(proto[part].geometry,proto[part].material,barrackMeshes.length);for(let i=0;i<barrackMeshes.length;i++){const g=barrackMeshes[i];g.updateWorldMatrix(true,false);g.children[part].updateWorldMatrix(true,false);inst.setMatrixAt(i,g.children[part].matrixWorld)}inst.castShadow=true;inst.receiveShadow=true;inst.instanceMatrix.needsUpdate=true;inst.computeBoundingSphere();if(part===proto.length-1){inst.userData={title:'Baraque d’internement',description:'Baraque de type Adrian : 24 mètres de long, 6 mètres de large à la base et 2,50 mètres de hauteur. La structure en bois et les parois de simples voliges offraient une protection très insuffisante contre le froid et l’humidité.'};clickable.push(inst)}scene.add(inst)}for(const g of barrackMeshes){for(const child of g.children)if(!keep.has(child.geometry))child.geometry.dispose();g.parent.remove(g)}barrackMeshes.length=0}
 buildBarracks();buildFences();
 // Aires et bâtiments de service reportés selon leur position relative sur le plan 1939.
 function serviceBlock(title,x,z,w,d,description){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const b=box(g,w,3,d,woodDark,0,1.5,0);b.userData={title,description};clickable.push(b);box(g,w+1,.22,d+1,tar,0,3.05,0);labelSprite(title,x,z);return g}
-serviceBlock('Intendance',-590,38,32,18,'L’intendance figure dans le secteur ouest, au sud de la route centrale, sur le plan du camp de 1939.');
-serviceBlock('Hôpitaux',-535,38,42,22,'Les hôpitaux sont indiqués dans la partie ouest du camp, à proximité de l’intendance.');
-serviceBlock('Poste de garde',-705,0,22,14,'Le plan de 1939 place le poste de surveillance près de l’entrée occidentale.');
-serviceBlock('Îlot de représailles',585,-58,30,20,'Le plan de 1939 signale un îlot de représailles dans le secteur nord-est, au niveau de l’îlot L.');
-serviceBlock('Réservoir d’eau',690,-30,8,8,'Un réservoir d’eau est indiqué près de la route dans la partie est du camp.');
-road(-5,-125,300,58,0x77745e);labelSprite('TERRAIN DE SPORTS',-5,-125);
-serviceBlock('Quartier des gardiens',-590,-150,65,22,'Les quartiers des gardiens sont figurés par des hachures sur le plan historique.');
-serviceBlock('Services administratifs',-640,85,65,30,'Le plan distingue des zones de services administratifs dans la partie ouest.');
+serviceBlock('Intendance',-715,-35,32,18,'L’intendance figure dans le secteur ouest, au sud de la route centrale, sur le plan du camp de 1939.');
+serviceBlock('Hôpitaux',-650,-35,42,22,'Les hôpitaux sont indiqués dans la partie ouest du camp, à proximité de l’intendance.');
+serviceBlock('Poste de garde',-825,0,22,14,'Le plan de 1939 place le poste de surveillance près de l’entrée occidentale.');
+serviceBlock('Îlot de représailles',670,-90,30,20,'Le plan de 1939 signale un îlot de représailles dans le secteur nord-est, au niveau de l’îlot L.');
+serviceBlock('Réservoir d’eau',800,-5,8,8,'Un réservoir d’eau est indiqué près de la route dans la partie est du camp.');
+road(-10,-190,300,58,0x77745e);labelSprite('TERRAIN DE SPORTS',-10,-190);
+serviceBlock('1er quartier',-730,-185,65,22,'Les quartiers des gardiens sont figurés par des hachures sur le plan historique.');
+serviceBlock('2e quartier',190,-205,65,22,'Le plan distingue des zones de services administratifs dans la partie ouest.');
 // Cimetière et four à chaux sont hors de l'enceinte principale.
-serviceBlock('Cimetière',820,0,35,20,'Le cimetière se trouve à l’est du camp. Il est aujourd’hui un lieu majeur de mémoire des personnes mortes pendant l’internement.');
-serviceBlock('Four à chaux',720,-225,25,16,'Le four à chaux est un repère extérieur porté sur le plan historique au nord-est du camp.');
+serviceBlock('Cimetière',1020,-330,35,20,'Le cimetière se trouve à l’est du camp. Il est aujourd’hui un lieu majeur de mémoire des personnes mortes pendant l’internement.');
+serviceBlock('Four à chaux',575,-345,25,16,'Le four à chaux est un repère extérieur porté sur le plan historique au nord-est du camp.');
 // Paysage extérieur : le camp historique était ouvert et boueux, les arbres restent surtout au loin.
 const treeMat=mat(0x46513d),trunkMat=mat(0x514638);
 function tree(x,z,s){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,.7*s,5*s,.7*s,trunkMat,0,2.5*s,0);const crown=new THREE.Mesh(new THREE.ConeGeometry(3.2*s,8*s,7),treeMat);crown.position.y=8*s;crown.castShadow=true;g.add(crown)}
-for(let i=0;i<190;i++){let x=(Math.random()-.5)*2100,z=(Math.random()>.5?1:-1)*(185+Math.random()*190);tree(x,z,.65+Math.random()*1.1)}
+for(let i=0;i<150;i++){let x=(Math.random()-.5)*2350,z=(Math.random()>.5?1:-1)*(300+Math.random()*210);tree(x,z,.65+Math.random()*1.1)}
 // Panneaux de repérage.
-sign('Entrée principale',-760,0,'Entrée occidentale du camp, près du poste de garde.');
+sign('Entrée principale',-880,0,'Entrée occidentale du camp, près du poste de garde.');
 sign('Route centrale',-100,0,'L’axe principal reliait les secteurs du camp sur sa longueur.');
 function info(data){const card=document.querySelector('#hotspot-card');document.querySelector('#hotspot-title').textContent=data.title||'Repère historique';document.querySelector('#hotspot-description').textContent=data.description||'Aucune description disponible.';card.classList.add('open')}
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let yaw=-Math.PI/2,pitch=0,locked=false,drag=false,lastX=0,lastY=0,dragDistance=0;
-camera.position.set(-755,1.7,0);camera.rotation.order='YXZ';camera.rotation.set(0,yaw,0);
+camera.position.set(-875,1.7,0);camera.rotation.order='YXZ';camera.rotation.set(0,yaw,0);
 function rotate(dx,dy){yaw-=dx*.0022;pitch=THREE.MathUtils.clamp(pitch-dy*.0022,-1.12,1.12);camera.rotation.set(pitch,yaw,0,'YXZ')}
 renderer.domElement.addEventListener('click',e=>{if(locked)return;if(dragDistance>8){dragDistance=0;return;}dragDistance=0;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.title)o=o.parent;if(o?.userData.title)info(o.userData)}else if(!('ontouchstart'in window)){renderer.domElement.requestPointerLock?.()}});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#hint').textContent=locked?'Souris capturée · Échap pour libérer':'Clique dans le paysage pour regarder autour de toi'});
@@ -170,7 +170,7 @@ document.querySelector('#close-hotspot').onclick=()=>document.querySelector('#ho
 // restent volontairement conservatrices pour ne pas bloquer les passages.
 const solidRects=[];
 for(const [letter,x] of [...north.map(v=>[v[0],v[1]]),...south.map(v=>[v[0],v[1]])]){
- const z=north.some(v=>v[0]===letter)?-58:58;
+ const z=north.some(v=>v[0]===letter)?-90:90;
  const reduced=letter==='B'||letter==='D'||letter==='M';
  const cols=5,rows=6;
  for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){
@@ -181,7 +181,7 @@ for(const [letter,x] of [...north.map(v=>[v[0],v[1]]),...south.map(v=>[v[0],v[1]
  }
 }
 function blockedAt(x,z){
- if(x< -760||x>760||z< -160||z>160)return true;
+ if(x< -890||x>875||z< -280||z>180)return true;
  const radius=1.05;
  for(const b of solidRects){
   const qx=THREE.MathUtils.clamp(x,b.x-b.hx,b.x+b.hx);
